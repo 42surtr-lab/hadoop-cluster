@@ -89,11 +89,11 @@ hadoop-cluster/
 ## 七、Git 仓库与提交
 
 - 本地仓库：`git init` 于本目录，提交信息见 `git log`。
-- 远程仓库（GitHub，Public）：https://github.com/42surtr/hadoop-cluster ，`master` 分支已推送。
-- 教师账号 `nicezack` 的只读访问：仓库为 Public，任何账号（含 `nicezack`）均可直接浏览、克隆与下载，无需接受邀请；同时该仓库未向 `nicezack` 授予写权限（GitHub 对个人账号的公开仓库只允许邀请为 Write，因此未保留写权限邀请），保证教师侧只能只读查看。
+- 远程仓库（GitHub 组织 `42surtr-lab` 下，Public）：https://github.com/42surtr-lab/hadoop-cluster ，`master` 分支已推送（旧地址 https://github.com/42surtr/hadoop-cluster 会自动跳转到新地址）。
+- 教师账号 `nicezack` 已按**只读（Read）**权限邀请为仓库协作者，对方在 GitHub 接受邀请后生效；仓库同时为 Public，不接邀请也可直接浏览、克隆，且未授予任何写权限。
 
 ```bash
-git remote add origin https://github.com/42surtr/hadoop-cluster.git
+git remote add origin https://github.com/42surtr-lab/hadoop-cluster.git
 git push -u origin master
 ```
 
@@ -108,7 +108,7 @@ git push -u origin master
 
 | 要求 | 本仓库对应内容 |
 | --- | --- |
-| 项目 Git 仓库（可公开或闭源；闭源须把 `nicezack` 加为只读观察者） | 本仓库为 Public（公开），无需邀请即可只读访问；未向 `nicezack` 授予写权限 |
+| 项目 Git 仓库（可公开或闭源；闭源须把 `nicezack` 加为只读观察者） | 本仓库为 Public（公开），位于 GitHub 组织 `42surtr-lab` 下，并已邀请 `nicezack` 为只读（Read）协作者（待对方接受），未授予写权限 |
 | 根目录 README.md：技术栈、环境、部署命令与验证清单 | `README.md` 第一~四节；不含密钥与真实凭据 |
 | 技术报告（md/pdf/docx 任一）：概述与角色规划、配置说明、功能与运维验证、拓展任务、问题与解决、总结；按“目的 → 命令/配置原文 → 原理与影响 → 验证证据”书写，截图编号 | `report/技术报告.md` 与 `report/Hadoop集群搭建与运维实践_技术报告.docx`（同一内容两种格式，30 张截图编号为图 2-1 ~ 图 5-7） |
 | 过程证据包：按任务分目录、命名含步骤号与节点名、含完整命令/主机名/关键回显 | `evidence/env` `config` `func` `ops`（`步骤号-节点名-内容.png`），`evidence/transcripts/*.json` 为原始回显，清单见 `evidence/README.md` |
