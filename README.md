@@ -86,10 +86,11 @@ hadoop-cluster/
 ## 七、Git 仓库与提交
 
 - 本地仓库：`git init` 于本目录，提交信息见 `git log`。
-- 远程仓库与教师账号 `nicezack` 只读观察者：需要在 Git 平台（Gitee/GitHub 等）由本人账号创建仓库并推送后，在仓库“成员管理”中添加 `nicezack` 为“观察者/Reporter（只读）”。命令行示例：
+- 远程仓库（GitHub，Public）：https://github.com/42surtr/hadoop-cluster ，`master` 分支已推送。
+- 教师账号 `nicezack` 的只读访问：仓库为 Public，任何账号（含 `nicezack`）均可直接浏览、克隆与下载，无需接受邀请；同时该仓库未向 `nicezack` 授予写权限（GitHub 对个人账号的公开仓库只允许邀请为 Write，因此未保留写权限邀请），保证教师侧只能只读查看。
 
 ```bash
-git remote add origin <你的远程仓库地址>
+git remote add origin https://github.com/42surtr/hadoop-cluster.git
 git push -u origin master
 ```
 
