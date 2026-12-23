@@ -24,7 +24,8 @@ hadoop-cluster/
 │   ├── hadoop-env.sh          JAVA_HOME/HADOOP_HOME 与 *_USER=root
 │   ├── workers                node1 node2 node3
 │   └── hosts                  192.168.148.11/12/13 三行映射
-├── scripts/                   部署、启动、验证脚本（Linux bash，按顺序执行）
+├── scripts/                   部署、启动、验证脚本（Linux bash，按顺序执行，可重复执行）
+│   ├── 00-env.sh              公共环境：从 config/hosts 读取节点清单（HOSTS_FILE/NODES/MASTER 可覆盖）
 │   ├── 01-init-base.sh        主机名、hosts、防火墙、SELinux、chrony
 │   ├── 02-ssh-passwdless.sh   节点间 SSH 免密
 │   ├── 03-deploy-config.sh    配置分发到三节点并校验 md5
@@ -54,6 +55,8 @@ hadoop-cluster/
 6. 在 node1 执行 `bash scripts/05-verify-func.sh`、`bash scripts/06-verify-ops.sh` 留存结果；截图与 `evidence/` 一一对应。
 
 > 说明：本次真实部署中，虚拟机由 kickstart 无人值守安装，宿主机侧的上传/下发通过 Python paramiko 完成（Windows 端 OpenSSH 私钥受限）；`scripts/` 是在集群就绪后按同一流程整理成的 Linux 侧脚本，便于按顺序复现。
+>
+> 脚本约定：节点清单只写在 `config/hosts` 一处（格式 `IP 主机名`），`00-env.sh` 解析出 `NODES / MASTER / WORKERS`；换网段或主机名时只改 `config/hosts`（以及 Hadoop 配置里的 `node1` 引用），不用改脚本。也可用环境变量覆盖：`HOSTS_FILE`（其他节点清单文件）、`NODES`、`MASTER`、`TARGET`（06 脚本要停的 DataNode，默认 node2）、`JAVA_HOME`、`HADOOP_HOME`。各脚本均为幂等：01 的 hosts 写入用 `# BEGIN/END hadoop-cluster` 标记块先删后写；02 已免密的节点自动跳过；03 `cp -f`/`scp` 覆盖；04 仅在 `dfs/name/current` 不存在时才 `format`；05 上传用 `-f`、WordCount 输出按时间戳建新目录；06 停/起同一个 DataNode 后复原。
 
 ## 四、验证清单（对应考核点）
 
@@ -100,3 +103,15 @@ git push -u origin master
 - Hadoop 二进制包：https://mirrors.aliyun.com/apache/hadoop/common/hadoop-3.3.6/hadoop-3.3.6.tar.gz
 - JDK 8u201 镜像：https://mirrors.huaweicloud.com/java/jdk/8u201-b09/jdk-8u201-linux-x64.tar.gz
 - CentOS 7.9 镜像：CentOS-7-x86_64-DVD-2009.iso（本地已有）
+
+## 九、交付物与作业要求对照
+
+| 要求 | 本仓库对应内容 |
+| --- | --- |
+| 项目 Git 仓库（可公开或闭源；闭源须把 `nicezack` 加为只读观察者） | 本仓库为 Public（公开），无需邀请即可只读访问；未向 `nicezack` 授予写权限 |
+| 根目录 README.md：技术栈、环境、部署命令与验证清单 | `README.md` 第一~四节；不含密钥与真实凭据 |
+| 技术报告（md/pdf/docx 任一）：概述与角色规划、配置说明、功能与运维验证、拓展任务、问题与解决、总结；按“目的 → 命令/配置原文 → 原理与影响 → 验证证据”书写，截图编号 | `report/技术报告.md` 与 `report/Hadoop集群搭建与运维实践_技术报告.docx`（同一内容两种格式，30 张截图编号为图 2-1 ~ 图 5-7） |
+| 过程证据包：按任务分目录、命名含步骤号与节点名、含完整命令/主机名/关键回显 | `evidence/env` `config` `func` `ops`（`步骤号-节点名-内容.png`），`evidence/transcripts/*.json` 为原始回显，清单见 `evidence/README.md` |
+| 脚本与 README：部署、启动、验证脚本；hosts 参数化且幂等；README 写明执行顺序与常见问题 | `scripts/00-env.sh` + `01~06`；执行顺序见 README 第三节，常见问题见第五节 |
+| 停止 DataNode / kill NameNode / 清理数据目录前须说明影响与恢复步骤 | 报告 5.2、5.3 节“影响与恢复步骤（操作前说明）”；本次未执行 kill NameNode 与清理数据目录 |
+| 学术诚信：参考资料须注明来源 | README 第八节“来源”；全部输出为本次集群真实执行结果 |

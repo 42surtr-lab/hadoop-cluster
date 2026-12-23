@@ -6,7 +6,7 @@
 - `transcripts/`：每张终端截图对应的原始命令与完整回显（JSON，UTF-8），由宿主机通过 SSH 在真实运行的节点上采集，可直接复核。
 - `logs/`：部署与验证过程中最早一批原始文本日志（部分早期路径有误，最终以 `transcripts/` 与截图为准）。
 - 终端截图为“真实 SSH 会话回显的终端排版还原图”：先把节点上真实执行的命令与回显写入 `transcripts/*.json`，再用无头浏览器按终端样式渲染成 PNG（标题栏含 `root@节点` 与步骤名），不含任何人工编造的输出。
-- `func/11~14` 为宿主机浏览器访问 http://192.168.148.11 的 NameNode / YARN / SecondaryNameNode Web UI 的**真实页面截图**。
+- `func/11~14`（node1 Web UI）为宿主机浏览器访问 http://192.168.148.11 的 NameNode / YARN / SecondaryNameNode Web UI 的**真实页面截图**。
 
 ## 二、截图清单（与技术报告各节证据一一对应）
 
@@ -17,7 +17,7 @@
 | env/02-node1-ssh-passwdless.png | node1 免密 ssh 到 node2 / node3（BatchMode，无交互） |
 | env/03-node1-chrony.png | chronyd 状态、三节点时间 |
 | env/04-node1-java-hadoop.png | JDK 1.8.0_201、Hadoop 3.3.6、JAVA_HOME/HADOOP_HOME |
-| env/05-nodes-selinux-firewalld.png | 三节点 SELinux / firewalld 已关闭 |
+| env/05-node1-selinux-firewalld-3nodes.png | 三节点 SELinux / firewalld 已关闭 |
 
 ### config — 集群配置
 | 文件 | 内容 |
@@ -40,10 +40,10 @@
 | func/08-node1-wordcount-result.png | 输出目录与 part-r-00000 预览（23118 个词） |
 | func/09-node1-yarn-applications.png | YARN 应用列表：word count FINISHED/SUCCEEDED |
 | func/10-node1-webui-http.png | 9870/8088/9868 HTTP 200 与 YARN REST 指标 |
-| func/11-webui-namenode-9870.png | NameNode Web UI Overview（node1:9000 active） |
-| func/12-webui-yarn-cluster-8088.png | YARN Cluster 应用页 |
-| func/13-webui-yarn-nodes-8088.png | YARN Nodes 页：3 个 NodeManager RUNNING |
-| func/14-webui-snn-9868.png | SecondaryNameNode Web UI（Last Checkpoint） |
+| func/11-node1-webui-namenode-9870.png | NameNode Web UI Overview（node1:9000 active） |
+| func/12-node1-webui-yarn-cluster-8088.png | YARN Cluster 应用页 |
+| func/13-node1-webui-yarn-nodes-8088.png | YARN Nodes 页：3 个 NodeManager RUNNING |
+| func/14-node1-webui-snn-9868.png | SecondaryNameNode Web UI（Last Checkpoint） |
 
 ### ops — 运维验证
 | 文件 | 内容 |

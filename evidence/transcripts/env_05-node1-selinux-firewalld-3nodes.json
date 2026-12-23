@@ -1,5 +1,5 @@
 {
- "id": "env/05-nodes-selinux-firewalld",
+ "id": "env/05-node1-selinux-firewalld-3nodes",
  "title": "环境准备（5）：三节点 SELinux 与 firewalld 状态",
  "node": "node1",
  "blocks": [
