@@ -1,0 +1,22 @@
+{
+ "id": "env/01-node1-hostname-hosts",
+ "title": "环境准备（1）：主机名与 /etc/hosts 解析（node1）",
+ "node": "node1",
+ "blocks": [
+  {
+   "node": "node1",
+   "cmd": "hostname",
+   "out": "node1"
+  },
+  {
+   "node": "node1",
+   "cmd": "hostname -I",
+   "out": "192.168.148.11"
+  },
+  {
+   "node": "node1",
+   "cmd": "cat /etc/hosts",
+   "out": "127.0.0.1   localhost localhost.localdomain\n192.168.148.11 node1\n192.168.148.12 node2\n192.168.148.13 node3"
+  }
+ ]
+}

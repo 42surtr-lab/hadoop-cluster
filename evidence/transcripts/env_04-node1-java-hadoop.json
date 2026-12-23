@@ -1,0 +1,27 @@
+{
+ "id": "env/04-node1-java-hadoop",
+ "title": "环境准备（4）：JDK 与 Hadoop 安装目录（node1）",
+ "node": "node1",
+ "blocks": [
+  {
+   "node": "node1",
+   "cmd": "/opt/bigdata/jdk1.8.0_201/bin/java -version",
+   "out": "java version \"1.8.0_201\"\nJava(TM) SE Runtime Environment (build 1.8.0_201-b09)\nJava HotSpot(TM) 64-Bit Server VM (build 25.201-b09, mixed mode)"
+  },
+  {
+   "node": "node1",
+   "cmd": "ls -d /opt/bigdata/*",
+   "out": "/opt/bigdata/hadoop\n/opt/bigdata/jdk1.8.0_201"
+  },
+  {
+   "node": "node1",
+   "cmd": "grep -E \"^export (JAVA_HOME|HADOOP_HOME)\" /opt/bigdata/hadoop/etc/hadoop/hadoop-env.sh",
+   "out": "export JAVA_HOME=/opt/bigdata/jdk1.8.0_201\nexport HADOOP_HOME=/opt/bigdata/hadoop"
+  },
+  {
+   "node": "node1",
+   "cmd": "/opt/bigdata/hadoop/bin/hadoop version | head -2",
+   "out": "Hadoop 3.3.6\nSource code repository https://github.com/apache/hadoop.git -r 1be78238728da9266a4f88195058f08fd012bf9c"
+  }
+ ]
+}

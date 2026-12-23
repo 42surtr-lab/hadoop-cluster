@@ -1,0 +1,27 @@
+{
+ "id": "ops/05-node1-rolledits-savenamespace",
+ "title": "运维验证（5）：rollEdits 滚动编辑日志 + saveNamespace 生成 fsimage",
+ "node": "node1",
+ "blocks": [
+  {
+   "node": "node1",
+   "cmd": "export JAVA_HOME=/opt/bigdata/jdk1.8.0_201; export PATH=$PATH:/opt/bigdata/jdk1.8.0_201/bin:/opt/bigdata/hadoop/bin:/opt/bigdata/hadoop/sbin; echo \"[before] NameNode current dir:\"; ls -l /opt/bigdata/hadoop/dfs/name/current/ | grep -E \"fsimage|edits|seen_txid\" | cut -c24-",
+   "out": "[before] NameNode current dir:\n1048576 Dec 23 15:09 edits_0000000000000000001-0000000000000000111\n     42 Dec 23 15:14 edits_0000000000000000112-0000000000000000113\n     42 Dec 23 15:14 edits_0000000000000000114-0000000000000000115\n    134 Dec 23 15:16 edits_0000000000000000116-0000000000000000118\n     42 Dec 23 15:16 edits_0000000000000000119-0000000000000000120\n     42 Dec 23 15:17 edits_0000000000000000121-0000000000000000122\n     42 Dec 23 15:17 edits_0000000000000000123-0000000000000000124\n     42 Dec 23 15:18 edits_0000000000000000125-0000000000000000126\n     42 Dec 23 15:18 edits_0000000000000000127-0000000000000000128\n     42 Dec 23 15:19 edits_0000000000000000129-0000000000000000130\n  10837 Dec 23 15:22 edits_0000000000000000131-0000000000000000215\n     42 Dec 23 15:22 edits_0000000000000000216-0000000000000000217\n1048576 Dec 23 15:24 edits_inprogress_0000000000000000218\n   2079 Dec 23 15:14 fsimage_0000000000000000115\n     62 Dec 23 15:14 fsimage_0000000000000000115.md5\n   2704 Dec 23 15:22 fsimage_0000000000000000217\n     62 Dec 23 15:22 fsimage_0000000000000000217.md5\n      4 Dec 23 15:22 seen_txid"
+  },
+  {
+   "node": "node1",
+   "cmd": "export JAVA_HOME=/opt/bigdata/jdk1.8.0_201; export PATH=$PATH:/opt/bigdata/jdk1.8.0_201/bin:/opt/bigdata/hadoop/bin:/opt/bigdata/hadoop/sbin; hdfs dfsadmin -rollEdits",
+   "out": "Successfully rolled edit logs.\nNew segment starts at txid 227"
+  },
+  {
+   "node": "node1",
+   "cmd": "export JAVA_HOME=/opt/bigdata/jdk1.8.0_201; export PATH=$PATH:/opt/bigdata/jdk1.8.0_201/bin:/opt/bigdata/hadoop/bin:/opt/bigdata/hadoop/sbin; hdfs dfsadmin -safemode enter && hdfs dfsadmin -saveNamespace && hdfs dfsadmin -safemode leave",
+   "out": "Safe mode is ON\nSave namespace successful\nSafe mode is OFF"
+  },
+  {
+   "node": "node1",
+   "cmd": "export JAVA_HOME=/opt/bigdata/jdk1.8.0_201; export PATH=$PATH:/opt/bigdata/jdk1.8.0_201/bin:/opt/bigdata/hadoop/bin:/opt/bigdata/hadoop/sbin; echo \"[after] NameNode current dir:\"; ls -l /opt/bigdata/hadoop/dfs/name/current/ | grep -E \"fsimage|edits|seen_txid\" | cut -c24-",
+   "out": "[after] NameNode current dir:\n1048576 Dec 23 15:09 edits_0000000000000000001-0000000000000000111\n     42 Dec 23 15:14 edits_0000000000000000112-0000000000000000113\n     42 Dec 23 15:14 edits_0000000000000000114-0000000000000000115\n    134 Dec 23 15:16 edits_0000000000000000116-0000000000000000118\n     42 Dec 23 15:16 edits_0000000000000000119-0000000000000000120\n     42 Dec 23 15:17 edits_0000000000000000121-0000000000000000122\n     42 Dec 23 15:17 edits_0000000000000000123-0000000000000000124\n     42 Dec 23 15:18 edits_0000000000000000125-0000000000000000126\n     42 Dec 23 15:18 edits_0000000000000000127-0000000000000000128\n     42 Dec 23 15:19 edits_0000000000000000129-0000000000000000130\n  10837 Dec 23 15:22 edits_0000000000000000131-0000000000000000215\n     42 Dec 23 15:22 edits_0000000000000000216-0000000000000000217\n    677 Dec 23 15:25 edits_0000000000000000218-0000000000000000226\n     42 Dec 23 15:25 edits_0000000000000000227-0000000000000000228\n1048576 Dec 23 15:25 edits_inprogress_0000000000000000229\n   2704 Dec 23 15:22 fsimage_0000000000000000217\n     62 Dec 23 15:22 fsimage_0000000000000000217.md5\n   2704 Dec 23 15:25 fsimage_0000000000000000228\n     62 Dec 23 15:25 fsimage_0000000000000000228.md5\n      4 Dec 23 15:25 seen_txid"
+  }
+ ]
+}

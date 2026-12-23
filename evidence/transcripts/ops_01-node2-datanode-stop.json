@@ -1,0 +1,22 @@
+{
+ "id": "ops/01-node2-datanode-stop",
+ "title": "运维验证（1）：模拟故障——停止 node2 的 DataNode 进程",
+ "node": "node2",
+ "blocks": [
+  {
+   "node": "node2",
+   "cmd": "export JAVA_HOME=/opt/bigdata/jdk1.8.0_201; export PATH=$PATH:/opt/bigdata/jdk1.8.0_201/bin:/opt/bigdata/hadoop/bin:/opt/bigdata/hadoop/sbin; echo \"[before] jps on node2:\"; jps | grep -v Jps",
+   "out": "[before] jps on node2:\n9235 DataNode\n7832 NodeManager"
+  },
+  {
+   "node": "node2",
+   "cmd": "export JAVA_HOME=/opt/bigdata/jdk1.8.0_201; export PATH=$PATH:/opt/bigdata/jdk1.8.0_201/bin:/opt/bigdata/hadoop/bin:/opt/bigdata/hadoop/sbin; hdfs --daemon stop datanode",
+   "out": ""
+  },
+  {
+   "node": "node2",
+   "cmd": "export JAVA_HOME=/opt/bigdata/jdk1.8.0_201; export PATH=$PATH:/opt/bigdata/jdk1.8.0_201/bin:/opt/bigdata/hadoop/bin:/opt/bigdata/hadoop/sbin; echo \"[after] jps on node2:\"; jps | grep -v Jps; echo -n \"DataNode running? \"; (jps | grep -q DataNode && echo YES) || echo NO",
+   "out": "[after] jps on node2:\n7832 NodeManager\nDataNode running? NO"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+total 24
+drwxr-xr-x 2 root root  222 Dec 23 15:16 .
+drwxr-xr-x 3 root root   40 Dec 23 15:16 ..
+-rw-r--r-- 1 root root  134 Dec 23 15:16 edits_0000000000000000116-0000000000000000118
+-rw-r--r-- 1 root root 2079 Dec 23 15:16 fsimage_0000000000000000115
+-rw-r--r-- 1 root root   62 Dec 23 15:16 fsimage_0000000000000000115.md5
+-rw-r--r-- 1 root root 2112 Dec 23 15:16 fsimage_0000000000000000118
+-rw-r--r-- 1 root root   62 Dec 23 15:16 fsimage_0000000000000000118.md5
+-rw-r--r-- 1 root root  218 Dec 23 15:16 VERSION

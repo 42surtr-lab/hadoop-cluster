@@ -1,0 +1,17 @@
+{
+ "id": "config/01-node1-core-hdfs-xml",
+ "title": "集群配置（1）：core-site.xml 与 hdfs-site.xml",
+ "node": "node1",
+ "blocks": [
+  {
+   "node": "node1",
+   "cmd": "grep -v \"^<?xml\" /opt/bigdata/hadoop/etc/hadoop/core-site.xml | cat -s",
+   "out": "<configuration>\n    <property>\n        <name>fs.defaultFS</name>\n        <value>hdfs://node1:9000</value>\n    </property>\n    <property>\n        <name>hadoop.tmp.dir</name>\n        <value>/opt/bigdata/hadoop/tmp</value>\n    </property>\n</configuration>"
+  },
+  {
+   "node": "node1",
+   "cmd": "grep -v \"^<?xml\" /opt/bigdata/hadoop/etc/hadoop/hdfs-site.xml | cat -s",
+   "out": "<configuration>\n    <property>\n        <name>dfs.replication</name>\n        <value>3</value>\n    </property>\n    <property>\n        <name>dfs.namenode.name.dir</name>\n        <value>/opt/bigdata/hadoop/dfs/name</value>\n    </property>\n    <property>\n        <name>dfs.datanode.data.dir</name>\n        <value>/opt/bigdata/hadoop/dfs/data</value>\n    </property>\n    <property>\n        <name>dfs.namenode.secondary.http-address</name>\n        <value>node1:9868</value>\n    </property>\n    <property>\n        <name>dfs.heartbeat.interval</name>\n        <value>3</value>\n    </property>\n    <property>\n        <name>dfs.namenode.heartbeat.recheck-interval</name>\n        <value>5000</value>\n    </property>\n</configuration>"
+  }
+ ]
+}

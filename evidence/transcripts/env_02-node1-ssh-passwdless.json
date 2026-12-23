@@ -1,0 +1,17 @@
+{
+ "id": "env/02-node1-ssh-passwdless",
+ "title": "环境准备（2）：node1 到 node2 / node3 的 SSH 免密登录",
+ "node": "node1",
+ "blocks": [
+  {
+   "node": "node1",
+   "cmd": "ssh -o BatchMode=yes -o StrictHostKeyChecking=no node2 hostname && ssh -o BatchMode=yes -o StrictHostKeyChecking=no node3 hostname",
+   "out": "node2\nnode3\nWarning: Permanently added 'node2,192.168.148.12' (ECDSA) to the list of known hosts.\nWarning: Permanently added 'node3,192.168.148.13' (ECDSA) to the list of known hosts."
+  },
+  {
+   "node": "node1",
+   "cmd": "ssh -o BatchMode=yes node2 hostname -I && ssh -o BatchMode=yes node3 hostname -I",
+   "out": "192.168.148.12\n192.168.148.13\nWarning: Permanently added 'node2,192.168.148.12' (ECDSA) to the list of known hosts.\nWarning: Permanently added 'node3,192.168.148.13' (ECDSA) to the list of known hosts."
+  }
+ ]
+}

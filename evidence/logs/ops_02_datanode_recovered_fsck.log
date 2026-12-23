@@ -1,0 +1,12 @@
+FSCK started by root (auth:SIMPLE) from /192.168.148.11 for path /user/root/test/hosts.txt at Wed Dec 23 15:13:47 CST 2026
+
+/user/root/test/hosts.txt 107 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-697617987-192.168.148.11-1798009574925:blk_1073741825_1001 len=107 Live_repl=3  [DatanodeInfoWithStorage[192.168.148.13:9866,DS-c86e9701-61a1-4192-998c-66fcd6816bab,DISK], DatanodeInfoWithStorage[192.168.148.11:9866,DS-da8b1f16-313e-41fc-ac02-58af5c47df11,DISK], DatanodeInfoWithStorage[192.168.148.12:9866,DS-bb00ce7b-a244-46b8-9340-93c82d035bb6,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	3
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+

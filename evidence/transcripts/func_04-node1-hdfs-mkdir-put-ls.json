@@ -1,0 +1,17 @@
+{
+ "id": "func/04-node1-hdfs-mkdir-put-ls",
+ "title": "功能验证（4）：HDFS 建目录、上传文件、查看副本数",
+ "node": "node1",
+ "blocks": [
+  {
+   "node": "node1",
+   "cmd": "export JAVA_HOME=/opt/bigdata/jdk1.8.0_201; export PATH=$PATH:/opt/bigdata/jdk1.8.0_201/bin:/opt/bigdata/hadoop/bin:/opt/bigdata/hadoop/sbin; hdfs dfs -mkdir -p /user/root/test && hdfs dfs -put -f /etc/hosts /user/root/test/hosts.txt && echo PUT-OK",
+   "out": "PUT-OK"
+  },
+  {
+   "node": "node1",
+   "cmd": "export JAVA_HOME=/opt/bigdata/jdk1.8.0_201; export PATH=$PATH:/opt/bigdata/jdk1.8.0_201/bin:/opt/bigdata/hadoop/bin:/opt/bigdata/hadoop/sbin; hdfs dfs -ls -h /user/root/test",
+   "out": "Found 1 items\n-rw-r--r--   3 root supergroup        107 2026-12-23 15:24 /user/root/test/hosts.txt"
+  }
+ ]
+}

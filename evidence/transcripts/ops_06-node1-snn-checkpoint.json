@@ -1,0 +1,17 @@
+{
+ "id": "ops/06-node1-snn-checkpoint",
+ "title": "运维验证（6）：SecondaryNameNode 检查点目录与日志",
+ "node": "node1",
+ "blocks": [
+  {
+   "node": "node1",
+   "cmd": "echo \"[SNN dir] /opt/bigdata/hadoop/tmp/dfs/namesecondary/current/:\"; ls -l /opt/bigdata/hadoop/tmp/dfs/namesecondary/current/ | cut -c24-",
+   "out": "[SNN dir] /opt/bigdata/hadoop/tmp/dfs/namesecondary/current/:\n\n 134 Dec 23 15:16 edits_0000000000000000116-0000000000000000118\n  42 Dec 23 15:16 edits_0000000000000000119-0000000000000000120\n  42 Dec 23 15:17 edits_0000000000000000121-0000000000000000122\n  42 Dec 23 15:17 edits_0000000000000000123-0000000000000000124\n  42 Dec 23 15:18 edits_0000000000000000125-0000000000000000126\n  42 Dec 23 15:18 edits_0000000000000000127-0000000000000000128\n  42 Dec 23 15:19 edits_0000000000000000129-0000000000000000130\n2113 Dec 23 15:18 fsimage_0000000000000000128\n  62 Dec 23 15:18 fsimage_0000000000000000128.md5\n2113 Dec 23 15:19 fsimage_0000000000000000130\n  62 Dec 23 15:19 fsimage_0000000000000000130.md5\n 218 Dec 23 15:19 VERSION"
+  },
+  {
+   "node": "node1",
+   "cmd": "grep -E \"Checkpoint Period|Log Size Trigger|Downloaded file|Checkpointer about to load|Checkpoint done\" /opt/bigdata/hadoop/logs/hadoop-root-secondarynamenode-node1.log | tail -8 | cut -c1-190",
+   "out": "2026-12-23 15:18:35,349 INFO org.apache.hadoop.hdfs.server.namenode.Checkpointer: Checkpointer about to load edits from 1 stream(s).\n2026-12-23 15:18:35,370 WARN org.apache.hadoop.hdfs.server.namenode.SecondaryNameNode: Checkpoint done. New Image Size: 2113\n2026-12-23 15:19:05,382 INFO org.apache.hadoop.hdfs.server.namenode.TransferFsImage: Downloaded file fsimage.ckpt_0000000000000000115 size 2079 bytes.\n2026-12-23 15:19:05,384 INFO org.apache.hadoop.hdfs.server.namenode.TransferFsImage: Downloaded file edits_tmp_0000000000000000129-0000000000000000130_0000000000001368155 size 0 bytes.\n2026-12-23 15:19:05,384 INFO org.apache.hadoop.hdfs.server.namenode.Checkpointer: Checkpointer about to load edits from 1 stream(s).\n2026-12-23 15:19:05,415 WARN org.apache.hadoop.hdfs.server.namenode.SecondaryNameNode: Checkpoint done. New Image Size: 2113\n2026-12-23 15:19:10,247 INFO org.apache.hadoop.hdfs.server.namenode.SecondaryNameNode: Checkpoint Period   :3600 secs (60 min)\n2026-12-23 15:19:10,247 INFO org.apache.hadoop.hdfs.server.namenode.SecondaryNameNode: Log Size Trigger    :1000000 txns"
+  }
+ ]
+}

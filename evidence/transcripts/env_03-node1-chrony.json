@@ -1,0 +1,17 @@
+{
+ "id": "env/03-node1-chrony",
+ "title": "环境准备（3）：chrony 时间同步服务",
+ "node": "node1",
+ "blocks": [
+  {
+   "node": "node1",
+   "cmd": "systemctl is-active chronyd && chronyc tracking | head -4",
+   "out": "active\nReference ID    : 6FE6BDAE (111.230.189.174)\nStratum         : 3\nRef time (UTC)  : Wed Dec 23 07:23:44 2026\nSystem time     : 0.411345929 seconds fast of NTP time"
+  },
+  {
+   "node": "node1",
+   "cmd": "for n in node1 node2 node3; do echo \"--- $n\"; ssh -o BatchMode=yes -o StrictHostKeyChecking=no $n 'systemctl is-active chronyd; date'; done",
+   "out": "--- node1\nactive\nWed Dec 23 15:23:57 CST 2026\n--- node2\nactive\nWed Dec 23 15:23:58 CST 2026\n--- node3\nactive\nWed Dec 23 15:23:55 CST 2026\nWarning: Permanently added 'node1,192.168.148.11' (ECDSA) to the list of known hosts.\nWarning: Permanently added 'node2,192.168.148.12' (ECDSA) to the list of known hosts.\nWarning: Permanently added 'node3,192.168.148.13' (ECDSA) to the list of known hosts."
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "id": "func/05-node1-hdfs-cat",
+ "title": "功能验证（5）：HDFS 读取文件，内容与本地一致",
+ "node": "node1",
+ "blocks": [
+  {
+   "node": "node1",
+   "cmd": "export JAVA_HOME=/opt/bigdata/jdk1.8.0_201; export PATH=$PATH:/opt/bigdata/jdk1.8.0_201/bin:/opt/bigdata/hadoop/bin:/opt/bigdata/hadoop/sbin; hdfs dfs -cat /user/root/test/hosts.txt",
+   "out": "127.0.0.1   localhost localhost.localdomain\n192.168.148.11 node1\n192.168.148.12 node2\n192.168.148.13 node3"
+  }
+ ]
+}

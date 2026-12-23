@@ -1,0 +1,14 @@
+# 临时文件
+*.tmp
+*.log.bak
+~$*
+.DS_Store
+Thumbs.db
+# 原始安装包（体积大，不随仓库提交）
+*.tar.gz
+*.iso
+*.zip
+# 早期草稿：已被 角色规划表-定稿.md、部署记录.md 取代（本机 Word 占用暂未删除）
+docs/角色规划表.md
+docs/上机接续清单.md
+docs/角色规划表.new.md

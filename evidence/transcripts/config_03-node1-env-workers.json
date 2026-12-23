@@ -1,0 +1,17 @@
+{
+ "id": "config/03-node1-env-workers",
+ "title": "集群配置（3）：hadoop-env.sh 与 workers",
+ "node": "node1",
+ "blocks": [
+  {
+   "node": "node1",
+   "cmd": "grep -Ev \"^#|^$\" /opt/bigdata/hadoop/etc/hadoop/hadoop-env.sh",
+   "out": "export JAVA_HOME=/opt/bigdata/jdk1.8.0_201\nexport HADOOP_HOME=/opt/bigdata/hadoop\nexport HADOOP_CONF_DIR=$HADOOP_HOME/etc/hadoop\nexport PATH=$PATH:$HADOOP_HOME/bin:$HADOOP_HOME/sbin\nexport HDFS_NAMENODE_USER=root\nexport HDFS_DATANODE_USER=root\nexport HDFS_SECONDARYNAMENODE_USER=root\nexport YARN_RESOURCEMANAGER_USER=root\nexport YARN_NODEMANAGER_USER=root"
+  },
+  {
+   "node": "node1",
+   "cmd": "cat /opt/bigdata/hadoop/etc/hadoop/workers",
+   "out": "node1\nnode2\nnode3"
+  }
+ ]
+}

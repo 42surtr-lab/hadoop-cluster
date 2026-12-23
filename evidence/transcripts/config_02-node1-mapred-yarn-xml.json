@@ -1,0 +1,17 @@
+{
+ "id": "config/02-node1-mapred-yarn-xml",
+ "title": "集群配置（2）：mapred-site.xml 与 yarn-site.xml",
+ "node": "node1",
+ "blocks": [
+  {
+   "node": "node1",
+   "cmd": "grep -v \"^<?xml\" /opt/bigdata/hadoop/etc/hadoop/mapred-site.xml | cat -s",
+   "out": "<configuration>\n    <property>\n        <name>mapreduce.framework.name</name>\n        <value>yarn</value>\n    </property>\n    <property>\n        <name>yarn.app.mapreduce.am.env</name>\n        <value>HADOOP_MAPRED_HOME=/opt/bigdata/hadoop</value>\n    </property>\n    <property>\n        <name>mapreduce.map.env</name>\n        <value>HADOOP_MAPRED_HOME=/opt/bigdata/hadoop</value>\n    </property>\n    <property>\n        <name>mapreduce.reduce.env</name>\n        <value>HADOOP_MAPRED_HOME=/opt/bigdata/hadoop</value>\n    </property>\n    <property>\n        <name>yarn.app.mapreduce.am.resource.mb</name>\n        <value>768</value>\n    </property>\n    <property>\n        <name>yarn.app.mapreduce.am.command-opts</name>\n        <value>-Xmx600m</value>\n    </property>\n    <property>\n        <name>mapreduce.map.memory.mb</name>\n        <value>512</value>\n    </property>\n    <property>\n        <name>mapreduce.map.java.opts</name>\n        <value>-Xmx400m</value>\n    </property>\n    <property>\n        <name>mapreduce.reduce.memory.mb</name>\n        <value>512</value>\n    </property>\n    <property>\n        <name>mapreduce.reduce.java.opts</name>\n        <value>-Xmx400m</value>\n    </property>\n</configuration>"
+  },
+  {
+   "node": "node1",
+   "cmd": "grep -v \"^<?xml\" /opt/bigdata/hadoop/etc/hadoop/yarn-site.xml | cat -s",
+   "out": "<configuration>\n    <property>\n        <name>yarn.resourcemanager.hostname</name>\n        <value>node1</value>\n    </property>\n    <property>\n        <name>yarn.nodemanager.aux-services</name>\n        <value>mapreduce_shuffle</value>\n    </property>\n    <property>\n        <name>yarn.nodemanager.env-whitelist</name>\n        <value>JAVA_HOME,HADOOP_COMMON_HOME,HADOOP_HDFS_HOME,HADOOP_CONF_DIR,CLASSPATH_PREPEND_DISTCACHE,HADOOP_YARN_HOME,HADOOP_MAPRED_HOME</value>\n    </property>\n    <property>\n        <name>yarn.nodemanager.resource.memory-mb</name>\n        <value>1536</value>\n    </property>\n    <property>\n        <name>yarn.nodemanager.resource.cpu-vcores</name>\n        <value>2</value>\n    </property>\n    <property>\n        <name>yarn.scheduler.minimum-allocation-mb</name>\n        <value>256</value>\n    </property>\n    <property>\n        <name>yarn.scheduler.maximum-allocation-mb</name>\n        <value>1536</value>\n    </property>\n    <property>\n        <name>yarn.nodemanager.vmem-check-enabled</name>\n        <value>false</value>\n    </property>\n</configuration>"
+  }
+ ]
+}

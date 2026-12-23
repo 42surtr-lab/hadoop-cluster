@@ -1,0 +1,12 @@
+{
+ "id": "func/07-node1-wordcount-submit",
+ "title": "功能验证（7）：提交 WordCount MapReduce 作业（YARN）",
+ "node": "node1",
+ "blocks": [
+  {
+   "node": "node1",
+   "cmd": "export JAVA_HOME=/opt/bigdata/jdk1.8.0_201; export PATH=$PATH:/opt/bigdata/jdk1.8.0_201/bin:/opt/bigdata/hadoop/bin:/opt/bigdata/hadoop/sbin; yarn jar /opt/bigdata/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.3.6.jar wordcount /user/root/wc/input /user/root/wc/output_v3 > /tmp/wc_run.log 2>&1; echo \"yarn exit code: $?\"; grep -E \"Running job|Job job_|map 100% reduce 100%|completed successfully|Map input records|Map output records|Reduce input groups|Reduce output records|Bytes Read|Bytes Written|File Input Format Counters|File Output Format Counters\" /tmp/wc_run.log | cut -c1-150",
+   "out": "yarn exit code: 0\n2026-12-23 15:26:36,492 INFO mapreduce.Job: Running job: job_1798009675513_0003\n2026-12-23 15:26:42,595 INFO mapreduce.Job: Job job_1798009675513_0003 running in uber mode : false\n2026-12-23 15:26:53,776 INFO mapreduce.Job:  map 100% reduce 100%\n2026-12-23 15:26:53,785 INFO mapreduce.Job: Job job_1798009675513_0003 completed successfully\n\t\tMap input records=11183\n\t\tMap output records=61050\n\t\tReduce input groups=23118\n\t\tReduce output records=23118\n\tFile Input Format Counters \n\t\tBytes Read=670468\n\tFile Output Format Counters \n\t\tBytes Written=250567"
+  }
+ ]
+}

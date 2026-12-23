@@ -1,0 +1,12 @@
+{
+ "id": "func/09-node1-yarn-applications",
+ "title": "功能验证（9）：YARN 作业列表（application 状态 FINISHED）",
+ "node": "node1",
+ "blocks": [
+  {
+   "node": "node1",
+   "cmd": "export JAVA_HOME=/opt/bigdata/jdk1.8.0_201; export PATH=$PATH:/opt/bigdata/jdk1.8.0_201/bin:/opt/bigdata/hadoop/bin:/opt/bigdata/hadoop/sbin; yarn application -list -appStates ALL 2>/dev/null | head -8",
+   "out": "Total number of applications (application-types: [], states: [NEW, NEW_SAVING, SUBMITTED, ACCEPTED, RUNNING, FINISHED, FAILED, KILLED] and tags: []):2\n                Application-Id\t    Application-Name\t    Application-Type\t      User\t     Queue\t             State\t       Final-State\t       Progress\t                       Tracking-URL\napplication_1798009675513_0001\t          word count\t           MAPREDUCE\t      root\t   default\t          FINISHED\t         SUCCEEDED\t           100%\thttp://node2:19888/jobhistory/job/job_1798009675513_0001\napplication_1798009675513_0002\t          word count\t           MAPREDUCE\t      root\t   default\t          FINISHED\t         SUCCEEDED\t           100%\thttp://node1:19888/jobhistory/job/job_1798009675513_0002"
+  }
+ ]
+}

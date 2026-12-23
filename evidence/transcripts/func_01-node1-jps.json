@@ -1,0 +1,12 @@
+{
+ "id": "func/01-node1-jps",
+ "title": "功能验证（1）：node1 进程清单 jps",
+ "node": "node1",
+ "blocks": [
+  {
+   "node": "node1",
+   "cmd": "export JAVA_HOME=/opt/bigdata/jdk1.8.0_201; export PATH=$PATH:/opt/bigdata/jdk1.8.0_201/bin:/opt/bigdata/hadoop/bin:/opt/bigdata/hadoop/sbin; jps",
+   "out": "11587 DataNode\n13397 SecondaryNameNode\n9206 NodeManager\n11462 NameNode\n9063 ResourceManager\n15479 Jps"
+  }
+ ]
+}

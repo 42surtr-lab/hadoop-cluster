@@ -1,0 +1,17 @@
+{
+ "id": "ops/04-node1-fsck-recovered",
+ "title": "运维验证（4）：DataNode 恢复上线后 fsck——3 副本 HEALTHY",
+ "node": "node1",
+ "blocks": [
+  {
+   "node": "node1",
+   "cmd": "export JAVA_HOME=/opt/bigdata/jdk1.8.0_201; export PATH=$PATH:/opt/bigdata/jdk1.8.0_201/bin:/opt/bigdata/hadoop/bin:/opt/bigdata/hadoop/sbin; hdfs dfsadmin -report 2>/dev/null | grep -E \"Live datanodes|Under replicated blocks|Name:|Hostname:\" | head -12",
+   "out": "\tUnder replicated blocks: 0\nLive datanodes (3):\nName: 192.168.148.11:9866 (node1)\nHostname: node1\nName: 192.168.148.12:9866 (node2)\nHostname: node2\nName: 192.168.148.13:9866 (node3)\nHostname: node3"
+  },
+  {
+   "node": "node1",
+   "cmd": "export JAVA_HOME=/opt/bigdata/jdk1.8.0_201; export PATH=$PATH:/opt/bigdata/jdk1.8.0_201/bin:/opt/bigdata/hadoop/bin:/opt/bigdata/hadoop/sbin; hdfs fsck /user/root/test/hosts.txt -files -blocks -locations",
+   "out": "FSCK started by root (auth:SIMPLE) from /192.168.148.11 for path /user/root/test/hosts.txt at Wed Dec 23 15:25:45 CST 2026\n\n/user/root/test/hosts.txt 107 bytes, replicated: replication=3, 1 block(s):  OK\n0. BP-697617987-192.168.148.11-1798009574925:blk_1073741849_1025 len=107 Live_repl=3  [DatanodeInfoWithStorage[192.168.148.13:9866,DS-c86e9701-61a1-4192-998c-66fcd6816bab,DISK], DatanodeInfoWithStorage[192.168.148.11:9866,DS-da8b1f16-313e-41fc-ac02-58af5c47df11,DISK], DatanodeInfoWithStorage[192.168.148.12:9866,DS-bb00ce7b-a244-46b8-9340-93c82d035bb6,DISK]]\n\n\nStatus: HEALTHY\n Number of data-nodes:\t3\n Number of racks:\t\t1\n Total dirs:\t\t\t0\n Total symlinks:\t\t0\n\nReplicated Blocks:\n Total size:\t107 B\n Total files:\t1\n Total blocks (validated):\t1 (avg. block size 107 B)\n Minimally replicated blocks:\t1 (100.0 %)\n Over-replicated blocks:\t0 (0.0 %)\n Under-replicated blocks:\t0 (0.0 %)\n Mis-replicated blocks:\t\t0 (0.0 %)\n Default replication factor:\t3\n Average block replication:\t3.0\n Missing blocks:\t\t0\n Corrupt blocks:\t\t0\n Missing replicas:\t\t0 (0.0 %)\n Blocks queued for replication:\t0\n\nErasure Coded Block Groups:\n Total size:\t0 B\n Total files:\t0\n Total block groups (validated):\t0\n Minimally erasure-coded block groups:\t0\n Over-erasure-coded block groups:\t0\n Under-erasure-coded block groups:\t0\n Unsatisfactory placement block groups:\t0\n Average block group size:\t0.0\n Missing block groups:\t\t0\n Corrupt block groups:\t\t0\n Missing internal blocks:\t0\n Blocks queued for replication:\t0\nFSCK ended at Wed Dec 23 15:25:45 CST 2026 in 1 milliseconds\n\n\nThe filesystem under path '/user/root/test/hosts.txt' is HEALTHY\nConnecting to namenode via http://node1:9870/fsck?ugi=root&files=1&blocks=1&locations=1&path=%2Fuser%2Froot%2Ftest%2Fhosts.txt"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "id": "ops/03-node2-datanode-start",
+ "title": "运维验证（3）：恢复 node2 的 DataNode 进程",
+ "node": "node2",
+ "blocks": [
+  {
+   "node": "node2",
+   "cmd": "export JAVA_HOME=/opt/bigdata/jdk1.8.0_201; export PATH=$PATH:/opt/bigdata/jdk1.8.0_201/bin:/opt/bigdata/hadoop/bin:/opt/bigdata/hadoop/sbin; hdfs --daemon start datanode",
+   "out": ""
+  },
+  {
+   "node": "node2",
+   "cmd": "export JAVA_HOME=/opt/bigdata/jdk1.8.0_201; export PATH=$PATH:/opt/bigdata/jdk1.8.0_201/bin:/opt/bigdata/hadoop/bin:/opt/bigdata/hadoop/sbin; jps | grep -v Jps",
+   "out": "7832 NodeManager\n9546 DataNode"
+  }
+ ]
+}

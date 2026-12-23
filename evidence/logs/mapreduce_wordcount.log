@@ -1,0 +1,40 @@
+		Total vcore-milliseconds taken by all map tasks=5093
+		Total vcore-milliseconds taken by all reduce tasks=4646
+		Total megabyte-milliseconds taken by all map tasks=2607616
+		Total megabyte-milliseconds taken by all reduce tasks=2378752
+	Map-Reduce Framework
+		Map input records=11183
+		Map output records=61050
+		Map output bytes=680462
+		Map output materialized bytes=342747
+		Input split bytes=226
+		Combine input records=61050
+		Combine output records=23124
+		Reduce input groups=23118
+		Reduce shuffle bytes=342747
+		Reduce input records=23124
+		Reduce output records=23118
+		Spilled Records=46248
+		Shuffled Maps =2
+		Failed Shuffles=0
+		Merged Map outputs=2
+		GC time elapsed (ms)=182
+		CPU time spent (ms)=2480
+		Physical memory (bytes) snapshot=799764480
+		Virtual memory (bytes) snapshot=6353793024
+		Total committed heap usage (bytes)=620232704
+		Peak Map Physical memory (bytes)=322592768
+		Peak Map Virtual memory (bytes)=2118893568
+		Peak Reduce Physical memory (bytes)=182087680
+		Peak Reduce Virtual memory (bytes)=2121035776
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	File Input Format Counters 
+		Bytes Read=670468
+	File Output Format Counters 
+		Bytes Written=250567

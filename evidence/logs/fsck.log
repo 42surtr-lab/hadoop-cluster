@@ -1,0 +1,44 @@
+FSCK started by root (auth:SIMPLE) from /192.168.148.11 for path /user/root/test/hosts.txt at Wed Dec 23 15:08:45 CST 2026
+
+/user/root/test/hosts.txt 107 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-697617987-192.168.148.11-1798009574925:blk_1073741825_1001 len=107 Live_repl=3  [DatanodeInfoWithStorage[192.168.148.12:9866,DS-bb00ce7b-a244-46b8-9340-93c82d035bb6,DISK], DatanodeInfoWithStorage[192.168.148.11:9866,DS-da8b1f16-313e-41fc-ac02-58af5c47df11,DISK], DatanodeInfoWithStorage[192.168.148.13:9866,DS-c86e9701-61a1-4192-998c-66fcd6816bab,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	3
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	107 B
+ Total files:	1
+ Total blocks (validated):	1 (avg. block size 107 B)
+ Minimally replicated blocks:	1 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	3
+ Average block replication:	3.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Wed Dec 23 15:08:45 CST 2026 in 7 milliseconds
+
+
+The filesystem under path '/user/root/test/hosts.txt' is HEALTHY

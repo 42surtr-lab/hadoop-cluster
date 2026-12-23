@@ -1,0 +1,12 @@
+{
+ "id": "func/03-node3-jps",
+ "title": "功能验证（3）：node3 进程清单 jps",
+ "node": "node3",
+ "blocks": [
+  {
+   "node": "node3",
+   "cmd": "export JAVA_HOME=/opt/bigdata/jdk1.8.0_201; export PATH=$PATH:/opt/bigdata/jdk1.8.0_201/bin:/opt/bigdata/hadoop/bin:/opt/bigdata/hadoop/sbin; jps",
+   "out": "8163 DataNode\n18088 Jps\n7819 NodeManager"
+  }
+ ]
+}

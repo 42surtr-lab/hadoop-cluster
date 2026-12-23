@@ -1,0 +1,12 @@
+{
+ "id": "config/04-nodes-config-md5",
+ "title": "集群配置（4）：三节点配置一致性校验（md5sum）",
+ "node": "node1",
+ "blocks": [
+  {
+   "node": "node1",
+   "cmd": "for n in node1 node2 node3; do echo \"--- $n\"; ssh -o BatchMode=yes -o StrictHostKeyChecking=no $n 'md5sum /opt/bigdata/hadoop/etc/hadoop/core-site.xml /opt/bigdata/hadoop/etc/hadoop/hdfs-site.xml /opt/bigdata/hadoop/etc/hadoop/mapred-site.xml /opt/bigdata/hadoop/etc/hadoop/yarn-site.xml /opt/bigdata/hadoop/etc/hadoop/workers /opt/bigdata/hadoop/etc/hadoop/hadoop-env.sh'; done",
+   "out": "--- node1\n8d78b6a5532d3c5e62aa25163bfb1f8d  /opt/bigdata/hadoop/etc/hadoop/core-site.xml\n47e62569293f18deea0554f1faec543a  /opt/bigdata/hadoop/etc/hadoop/hdfs-site.xml\n6e822a1adcb1cb1c6d45ae2f5e8dadd1  /opt/bigdata/hadoop/etc/hadoop/mapred-site.xml\n758043c68f22acebb2ae7a17e5cd949c  /opt/bigdata/hadoop/etc/hadoop/yarn-site.xml\nf7a1058c4db78d5956f3838728a23061  /opt/bigdata/hadoop/etc/hadoop/workers\n644dcff8acc5828018f86283d321aa5f  /opt/bigdata/hadoop/etc/hadoop/hadoop-env.sh\n--- node2\n8d78b6a5532d3c5e62aa25163bfb1f8d  /opt/bigdata/hadoop/etc/hadoop/core-site.xml\n47e62569293f18deea0554f1faec543a  /opt/bigdata/hadoop/etc/hadoop/hdfs-site.xml\n6e822a1adcb1cb1c6d45ae2f5e8dadd1  /opt/bigdata/hadoop/etc/hadoop/mapred-site.xml\n758043c68f22acebb2ae7a17e5cd949c  /opt/bigdata/hadoop/etc/hadoop/yarn-site.xml\nf7a1058c4db78d5956f3838728a23061  /opt/bigdata/hadoop/etc/hadoop/workers\n644dcff8acc5828018f86283d321aa5f  /opt/bigdata/hadoop/etc/hadoop/hadoop-env.sh\n--- node3\n8d78b6a5532d3c5e62aa25163bfb1f8d  /opt/bigdata/hadoop/etc/hadoop/core-site.xml\n47e62569293f18deea0554f1faec543a  /opt/bigdata/hadoop/etc/hadoop/hdfs-site.xml\n6e822a1adcb1cb1c6d45ae2f5e8dadd1  /opt/bigdata/hadoop/etc/hadoop/mapred-site.xml\n758043c68f22acebb2ae7a17e5cd949c  /opt/bigdata/hadoop/etc/hadoop/yarn-site.xml\nf7a1058c4db78d5956f3838728a23061  /opt/bigdata/hadoop/etc/hadoop/workers\n644dcff8acc5828018f86283d321aa5f  /opt/bigdata/hadoop/etc/hadoop/hadoop-env.sh\nWarning: Permanently added 'node1,192.168.148.11' (ECDSA) to the list of known hosts.\nWarning: Permanently added 'node2,192.168.148.12' (ECDSA) to the list of known hosts.\nWarning: Permanently added 'node3,192.168.148.13' (ECDSA) to the list of known hosts."
+  }
+ ]
+}

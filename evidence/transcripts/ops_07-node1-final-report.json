@@ -1,0 +1,12 @@
+{
+ "id": "ops/07-node1-final-report",
+ "title": "运维验证（7）：验证结束后集群最终状态（dfsadmin -report）",
+ "node": "node1",
+ "blocks": [
+  {
+   "node": "node1",
+   "cmd": "export JAVA_HOME=/opt/bigdata/jdk1.8.0_201; export PATH=$PATH:/opt/bigdata/jdk1.8.0_201/bin:/opt/bigdata/hadoop/bin:/opt/bigdata/hadoop/sbin; hdfs dfsadmin -report 2>/dev/null | grep -E \"Live datanodes|Under replicated blocks|Missing blocks|Name:|Hostname:|DFS Used%|DFS Remaining%\" | head -24",
+   "out": "DFS Used%: 0.01%\n\tUnder replicated blocks: 0\n\tMissing blocks: 0\n\tMissing blocks (with replication factor 1): 0\nLive datanodes (3):\nName: 192.168.148.11:9866 (node1)\nHostname: node1\nDFS Used%: 0.01%\nDFS Remaining%: 82.39%\nName: 192.168.148.12:9866 (node2)\nHostname: node2\nDFS Used%: 0.01%\nDFS Remaining%: 86.31%\nName: 192.168.148.13:9866 (node3)\nHostname: node3\nDFS Used%: 0.01%\nDFS Remaining%: 86.31%"
+  }
+ ]
+}

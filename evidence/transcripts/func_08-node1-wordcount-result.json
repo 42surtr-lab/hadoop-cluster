@@ -1,0 +1,17 @@
+{
+ "id": "func/08-node1-wordcount-result",
+ "title": "功能验证（8）：WordCount 输出目录与结果预览",
+ "node": "node1",
+ "blocks": [
+  {
+   "node": "node1",
+   "cmd": "export JAVA_HOME=/opt/bigdata/jdk1.8.0_201; export PATH=$PATH:/opt/bigdata/jdk1.8.0_201/bin:/opt/bigdata/hadoop/bin:/opt/bigdata/hadoop/sbin; hdfs dfs -ls -h /user/root/wc/ && hdfs dfs -ls -h /user/root/wc/output_v3 && echo \"--- part-r-00000 前 10 行:\" && hdfs dfs -cat /user/root/wc/output_v3/part-r-00000 | head -10",
+   "out": "Found 4 items\ndrwxr-xr-x   - root supergroup          0 2026-12-23 15:09 /user/root/wc/input\ndrwxr-xr-x   - root supergroup          0 2026-12-23 15:09 /user/root/wc/output\ndrwxr-xr-x   - root supergroup          0 2026-12-23 15:21 /user/root/wc/output_v2\ndrwxr-xr-x   - root supergroup          0 2026-12-23 15:26 /user/root/wc/output_v3\nFound 2 items\n-rw-r--r--   3 root supergroup          0 2026-12-23 15:26 /user/root/wc/output_v3/_SUCCESS\n-rw-r--r--   3 root supergroup    244.7 K 2026-12-23 15:26 /user/root/wc/output_v3/part-r-00000\n--- part-r-00000 前 10 行:\n\"Printopia\"\t1\n\"passwd\"\t2\n\"wnn4\"\t1\n#\t10982\n###\t2\n###UNAUTHORIZED\t2\n#3com-tsmux\t2\n#>\t3\n#>Ports\t1\n#>REGISTERED\t1"
+  },
+  {
+   "node": "node1",
+   "cmd": "export JAVA_HOME=/opt/bigdata/jdk1.8.0_201; export PATH=$PATH:/opt/bigdata/jdk1.8.0_201/bin:/opt/bigdata/hadoop/bin:/opt/bigdata/hadoop/sbin; hdfs dfs -cat /user/root/wc/output_v3/part-r-00000 | wc -l",
+   "out": "23118"
+  }
+ ]
+}
